@@ -343,6 +343,7 @@
       .brand strong { font-size: 14px; white-space: nowrap; }
       .top .js-download { display: none; }
       .top-inner { min-height: 56px; }
+      .snow-toggle { min-height: 36px; padding: 0 10px; font-size: 12px; }
     }
     @media (min-width: 860px) {
       body { padding-bottom: 0; }
@@ -380,9 +381,60 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+    #mzh-snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+      overflow: hidden;
+    }
+    .mzh-snowflake {
+      position: absolute;
+      top: -24px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #f5fbff;
+      box-shadow: 0 0 6px #eefaffaa;
+      opacity: var(--opacity);
+      animation: mzh-snow-fall var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform;
+    }
+    @keyframes mzh-snow-fall {
+      from { transform: translate3d(0, -20px, 0); }
+      to { transform: translate3d(var(--drift), calc(100vh + 40px), 0); }
+    }
+    html.mzh-snow-paused .mzh-snowflake { display: none; }
+    @media (max-width: 600px) {
+      .mzh-snowflake:nth-child(n+27) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mzh-snowflake { animation: none; display: none; }
+    }
+    .snow-toggle {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid #9cdcf155;
+      border-radius: 999px;
+      background: #9cdcf114;
+      color: var(--lime);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
+  <div id="mzh-snow" aria-hidden="true"></div>
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="#top">
@@ -396,7 +448,10 @@
         <a href="#download-block">Скачать</a>
         <a href="#features">Возможности</a>
       </nav>
-      <a class="download js-download" href="https://github.com/xolodilnik44/MZ-Help_public/releases/latest" aria-disabled="true">Скачать APK</a>
+      <div class="top-actions">
+        <button type="button" class="snow-toggle" id="snow-toggle-btn" aria-pressed="true">❄ Выключить снег</button>
+        <a class="download js-download" href="https://github.com/xolodilnik44/MZ-Help_public/releases/latest" aria-disabled="true">Скачать APK</a>
+      </div>
     </div>
   </header>
 
@@ -715,6 +770,56 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeShot();
     });
+
+    function isSnowPaused() {
+      return document.documentElement.classList.contains("mzh-snow-paused");
+    }
+
+    function syncSnowToggle() {
+      const paused = isSnowPaused();
+      const btn = document.getElementById("snow-toggle-btn");
+      btn.setAttribute("aria-pressed", paused ? "false" : "true");
+      btn.textContent = paused ? "❄ Включить снег" : "❄ Выключить снег";
+    }
+
+    function setSnowPaused(paused) {
+      document.documentElement.classList.toggle("mzh-snow-paused", !!paused);
+      try { localStorage.setItem("mzh-winter-snow", paused ? "off" : "on"); } catch (e) {}
+      syncSnowToggle();
+    }
+
+    (function initWinterSnow() {
+      const layer = document.getElementById("mzh-snow");
+      const count = window.matchMedia("(max-width: 600px)").matches ? 26 : 36;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("i");
+        flake.className = "mzh-snowflake";
+        flake.style.cssText =
+          "--x:" + (Math.random() * 100) + "%;" +
+          "--size:" + (3 + Math.random() * 5) + "px;" +
+          "--opacity:" + (0.35 + Math.random() * 0.5) + ";" +
+          "--duration:" + (11 + Math.random() * 16) + "s;" +
+          "--delay:-" + (Math.random() * 28) + "s;" +
+          "--drift:" + (Math.random() * 110 - 55) + "px";
+        layer.appendChild(flake);
+      }
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let choice = null;
+      try { choice = localStorage.getItem("mzh-winter-snow"); } catch (e) {}
+      const paused = choice === "off" || (choice === null && motion.matches);
+      document.documentElement.classList.toggle("mzh-snow-paused", paused);
+      syncSnowToggle();
+      motion.addEventListener("change", () => {
+        let saved = null;
+        try { saved = localStorage.getItem("mzh-winter-snow"); } catch (e) {}
+        if (saved !== null) return;
+        document.documentElement.classList.toggle("mzh-snow-paused", motion.matches);
+        syncSnowToggle();
+      });
+      document.getElementById("snow-toggle-btn").addEventListener("click", () => {
+        setSnowPaused(!isSnowPaused());
+      });
+    })();
 
     loadLatest();
   </script>
