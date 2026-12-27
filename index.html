@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Province MZ Helper — скачать</title>
-  <meta name="description" content="Скачать актуальную версию Province MZ Helper для Android." />
+  <meta name="description" content="Скачать Province MZ Helper для Android и посмотреть все разделы приложения со скриншотами." />
+  <meta name="theme-color" content="#09131f" />
   <link rel="icon" href="icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,8 +20,10 @@
       --muted: #a9bfce;
       --mint: #9cdcf1;
       --lime: #c8edfa;
+      --wrap: min(1120px, calc(100% - 32px));
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body { margin: 0; min-height: 100%; }
     body {
       font-family: Manrope, system-ui, -apple-system, sans-serif;
@@ -29,26 +32,90 @@
         radial-gradient(ellipse at 78% -8%, #25577c66, transparent 52%),
         radial-gradient(ellipse at 8% 108%, #1a3a5055, transparent 46%),
         var(--bg);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
-    .wrap {
-      width: min(720px, calc(100% - 32px));
+    img { max-width: 100%; display: block; }
+    a { color: var(--mint); }
+    .wrap { width: var(--wrap); margin: 0 auto; }
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: #09131fcc;
+      border-bottom: 1px solid #354f6488;
+    }
+    .top-inner {
+      width: var(--wrap);
       margin: 0 auto;
-      padding: 36px 0 48px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
+      gap: 12px;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
     }
     .brand img {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      box-shadow: 0 16px 40px #0006;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px #0006;
+    }
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .top-nav {
+      display: none;
+      gap: 18px;
+    }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .top-nav a:hover, .top-nav a:focus-visible { color: var(--lime); }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: #9cdcf1;
+      color: #082033;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .download[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero {
+      display: grid;
+      gap: 24px;
+      padding: 28px 0 12px;
+      scroll-margin-top: 88px;
     }
     .kicker {
-      margin: 0 0 4px;
+      margin: 0 0 8px;
       color: var(--mint);
       font-size: 12px;
       font-weight: 700;
@@ -56,29 +123,30 @@
       text-transform: uppercase;
     }
     h1 {
-      margin: 0;
-      font-size: clamp(28px, 6vw, 40px);
-      line-height: 1.05;
+      margin: 0 0 12px;
+      font-size: clamp(30px, 8vw, 52px);
+      line-height: 1.02;
       font-weight: 800;
     }
     .lead {
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       color: var(--muted);
       font-size: 16px;
-      line-height: 1.5;
+      line-height: 1.55;
+      max-width: 38em;
     }
     .card {
       background: linear-gradient(180deg, #13283a, var(--surface));
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 24px 60px #0005;
     }
     .meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .pill {
       border: 1px solid #9cdcf155;
@@ -89,23 +157,7 @@
       font-size: 13px;
       font-weight: 700;
     }
-    .download {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 56px;
-      border-radius: 16px;
-      background: #9cdcf1;
-      color: #082033;
-      text-decoration: none;
-      font-size: 17px;
-      font-weight: 800;
-    }
-    .download[aria-disabled="true"] {
-      pointer-events: none;
-      opacity: 0.45;
-    }
+    .hero .download { width: 100%; min-height: 56px; font-size: 17px; }
     .hint, .status {
       margin: 14px 0 0;
       color: var(--muted);
@@ -114,15 +166,18 @@
     }
     .status.error { color: #ee8585; }
     h2 {
-      margin: 26px 0 10px;
+      margin: 0 0 10px;
       font-size: 16px;
     }
-    ul {
+    .notes {
+      margin: 22px 0 0;
+    }
+    .notes ul {
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    li {
+    .notes li {
       position: relative;
       margin: 0 0 8px;
       padding: 12px 14px 12px 34px;
@@ -132,7 +187,7 @@
       font-size: 14px;
       line-height: 1.4;
     }
-    li::before {
+    .notes li::before {
       content: "";
       position: absolute;
       left: 14px;
@@ -142,43 +197,425 @@
       border-radius: 50%;
       background: var(--mint);
     }
+    .hero-shot { display: none; }
+    .phone {
+      margin: 0 auto;
+      width: min(280px, 78vw);
+      padding: 10px;
+      border-radius: 32px;
+      background: #071018;
+      border: 1px solid #4b6b80;
+      box-shadow: 0 24px 50px #0007;
+    }
+    .phone img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 780 / 1688;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 22px;
+      background: #09131f;
+      cursor: zoom-in;
+    }
+    .section {
+      padding: 36px 0 8px;
+      scroll-margin-top: 88px;
+    }
+    .section h2.big {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+    }
+    .section > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 14px;
+      margin: 0 -4px 8px;
+      scrollbar-width: thin;
+    }
+    .chips a {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .feature {
+      display: grid;
+      gap: 18px;
+      margin: 0 0 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #122536, var(--surface));
+      scroll-margin-top: 88px;
+    }
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .feature p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .feature ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .feature li {
+      position: relative;
+      margin: 0 0 8px;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .feature li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
     .foot {
-      margin-top: 18px;
+      margin: 28px 0 0;
       color: var(--muted);
       font-size: 13px;
+      line-height: 1.5;
     }
-    .foot a { color: var(--mint); }
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: #09131fee;
+      border-top: 1px solid #354f6488;
+    }
+    .dock .download { width: 100%; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #000c;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(420px, 100%);
+      max-height: 92vh;
+      border-radius: 18px;
+    }
+    .lightbox button {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background: #9cdcf1;
+      color: #082033;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    @media (max-width: 859px) {
+      .brand span { display: none; }
+      .brand strong { font-size: 14px; white-space: nowrap; }
+      .top .js-download { display: none; }
+      .top-inner { min-height: 56px; }
+    }
+    @media (min-width: 860px) {
+      body { padding-bottom: 0; }
+      .brand img { width: 44px; height: 44px; }
+      .brand strong { font-size: 16px; }
+      .top-nav { display: flex; }
+      .top .download { min-height: 44px; }
+      .feature, .hero, .section { scroll-margin-top: 80px; }
+      .hero {
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.7fr);
+        align-items: center;
+        gap: 40px;
+        padding: 48px 0 20px;
+      }
+      .hero-shot { display: block; }
+      .phone { width: 300px; }
+      .feature {
+        grid-template-columns: 280px minmax(0, 1fr);
+        align-items: center;
+        gap: 32px;
+        padding: 24px 28px;
+      }
+      .feature:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr) 280px;
+      }
+      .feature:nth-child(even) .phone { order: 2; }
+      .feature .phone { width: 260px; }
+      .dock { display: none; }
+    }
+    @media (min-width: 1100px) {
+      .feature, .feature:nth-child(even) { grid-template-columns: 300px minmax(0, 1fr); }
+      .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) 300px; }
+      .feature .phone, .hero .phone { width: 280px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand">
-      <img src="icon.png" width="72" height="72" alt="Иконка MZ Helper" />
-      <div>
-        <p class="kicker">Свод правил · MTA Province #1</p>
-        <h1>Province MZ Helper</h1>
-      </div>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#top">
+        <img src="icon.png" width="44" height="44" alt="Иконка MZ Helper" />
+        <div>
+          <strong>Province MZ Helper</strong>
+          <span>Свод правил · MTA Province #1</span>
+        </div>
+      </a>
+      <nav class="top-nav" aria-label="Разделы страницы">
+        <a href="#download-block">Скачать</a>
+        <a href="#features">Возможности</a>
+      </nav>
+      <a class="download js-download" href="https://github.com/xolodilnik44/MZ-Help_public/releases/latest" aria-disabled="true">Скачать APK</a>
     </div>
-    <p class="lead">Актуальная версия приложения для Android. Страница сама берёт последний релиз с GitHub.</p>
-    <section class="card">
-      <div class="meta" id="meta">
-        <span class="pill" id="version">Загружаю версию…</span>
-        <span class="pill" id="size" hidden></span>
-        <span class="pill" id="date" hidden></span>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" id="download-block">
+      <div>
+        <p class="kicker">Android · актуальная версия с GitHub</p>
+        <h1>Province MZ Helper</h1>
+        <p class="lead">Помощник сотрудника Минздрава: правила, наказание, портал, ОЧС, расписание, ПСА, карта и журнал. Ниже можно посмотреть, как выглядят разделы на телефоне.</p>
+        <div class="card">
+          <div class="meta" id="meta">
+            <span class="pill" id="version">Загружаю версию…</span>
+            <span class="pill" id="size" hidden></span>
+            <span class="pill" id="date" hidden></span>
+          </div>
+          <a class="download js-download" id="download" href="https://github.com/xolodilnik44/MZ-Help_public/releases/latest" aria-disabled="true">Скачать APK</a>
+          <p class="hint">Если Android покажет проверку Google Play Защиты, нажмите «Проверить» и после проверки подтвердите установку.</p>
+          <p class="status" id="status">Ищу последний релиз…</p>
+          <div class="notes">
+            <h2>Что нового</h2>
+            <ul id="notes"><li>Список изменений появится после загрузки релиза.</li></ul>
+          </div>
+        </div>
       </div>
-      <a class="download" id="download" href="https://github.com/xolodilnik44/MZ-Help_public/releases/latest" aria-disabled="true">Скачать APK</a>
-      <p class="hint">Если Android покажет проверку Google Play Защиты, нажмите «Проверить» и после проверки подтвердите установку.</p>
-      <p class="status" id="status">Ищу последний релиз…</p>
-      <h2>Что нового</h2>
-      <ul id="notes"><li>Список изменений появится после загрузки релиза.</li></ul>
-      <p class="foot">Все версии лежат на странице <a href="https://github.com/xolodilnik44/MZ-Help_public/releases">релизов GitHub</a>.</p>
+      <figure class="hero-shot">
+        <div class="phone">
+          <img src="screens/search.webp" width="780" height="1688" alt="Поиск по своду правил" />
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="big">Все возможности</h2>
+      <p>Скриншоты сняты с экрана приложения. Нажмите на кадр, чтобы открыть его крупнее.</p>
+      <nav class="chips" aria-label="Разделы приложения">
+        <a href="#login">Вход</a>
+        <a href="#menu">Разделы</a>
+        <a href="#search">Правила</a>
+        <a href="#punish">Наказание</a>
+        <a href="#portal">Портал</a>
+        <a href="#fbl">ОЧС</a>
+        <a href="#gov">Расписание</a>
+        <a href="#psa">ПСА</a>
+        <a href="#map">Карта</a>
+        <a href="#journal">Журнал</a>
+        <a href="#documents">Настройки</a>
+      </nav>
+      <div class="feature-list">
+      <article class="feature" id="login">
+        <div class="phone"><img src="screens/login.webp" width="780" height="1688" alt="Экран входа в MZ Helper" loading="lazy" /></div>
+        <div>
+          <h3>Вход по журналу активности</h3>
+          <p>При первом открытии приложение входит данными журнала. По тегу в логине открывается внутренний устав больницы.</p>
+          <ul>
+            <li>Никнейм, пароль и код из приложения-аутентификатора</li>
+            <li>Теги [ЦГБ-П], [ЦГБ-Н] и [ОКБ-М]</li>
+            <li>После входа доступны разделы под вашу больницу</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="menu">
+        <div class="phone"><img src="screens/menu.webp" width="780" height="1688" alt="Боковое меню разделов" loading="lazy" /></div>
+        <div>
+          <h3>Разделы приложения</h3>
+          <p>Все инструменты собраны в боковом меню. Раздел ПСА открывается сотрудникам ЦГБ-П.</p>
+          <ul>
+            <li>Правила, наказание, портал, ОЧС и расписание</li>
+            <li>Карта Провинции, журнал и настройки</li>
+            <li>Кнопка обновления на каждом экране</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="search">
+        <div class="phone"><img src="screens/search.webp" width="780" height="1688" alt="Поиск пунктов правил" loading="lazy" /></div>
+        <div>
+          <h3>Правила</h3>
+          <p>Быстрый поиск по своду правил Министерства здравоохранения и уставам больниц.</p>
+          <ul>
+            <li>Поиск по тексту пункта, главе и номеру</li>
+            <li>Фильтр документов, избранное и копирование пункта</li>
+            <li>Подсветка совпадений и счётчик найденных пунктов</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="punish">
+        <div class="phone"><img src="screens/punish.webp" width="780" height="1688" alt="Подбор наказания с помощью ИИ" loading="lazy" /></div>
+        <div>
+          <h3>Подбор наказания</h3>
+          <p>Опишите ситуацию — приложение подберёт пункты правил и покажет меру из текста пункта.</p>
+          <ul>
+            <li>ИИ ищет подходящие пункты по описанию</li>
+            <li>Можно ограничить поиск выбранными документами</li>
+            <li>Ключ другого сервиса задаётся в настройках</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="portal">
+        <div class="phone"><img src="screens/portal.webp" width="780" height="1688" alt="Вход на портал ЦГБ-П" loading="lazy" /></div>
+        <div>
+          <h3>Портал ЦГБ-П</h3>
+          <p>Внутренняя система ЦГБ Приволжска открывается прямо в приложении.</p>
+          <ul>
+            <li>Вход через аккаунт ВКонтакте</li>
+            <li>Кабинет сотрудника без отдельного браузера</li>
+            <li>Снегопад на фоне можно выключить</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="fbl">
+        <div class="phone"><img src="screens/fbl.webp" width="780" height="1688" alt="Поиск по общему чёрному списку фракций" loading="lazy" /></div>
+        <div>
+          <h3>ОЧС фракций</h3>
+          <p>Поиск по общему чёрному списку фракций на серверах Провинции.</p>
+          <ul>
+            <li>Поиск по нику, банковскому счёту или VK ID</li>
+            <li>Фильтр по серверам с 1 по 7</li>
+            <li>Результаты появляются по мере набора запроса</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="gov">
+        <div class="phone"><img src="screens/gov.webp" width="780" height="1688" alt="Расписание государственных новостей" loading="lazy" /></div>
+        <div>
+          <h3>Расписание</h3>
+          <p>Расписание государственных новостей и внутренних мероприятий по серверам.</p>
+          <ul>
+            <li>Вкладки «Гос новости» и «Внутренние МП»</li>
+            <li>Выбор сервера и дня</li>
+            <li>Можно скрыть пустые часы</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="psa">
+        <div class="phone"><img src="screens/psa.webp" width="780" height="1688" alt="Проверка ответов ПСА" loading="lazy" /></div>
+        <div>
+          <h3>ПСА</h3>
+          <p>Проверка ответов на первичную специализированную аккредитацию ЦГБ г. Приволжск.</p>
+          <ul>
+            <li>Ответы из Google Forms, баллы по вопросам и разделам</li>
+            <li>Балл за вопрос можно выставить, он сохраняется в форме</li>
+            <li>Проходной балл 57, максимум 69</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="map">
+        <div class="phone"><img src="screens/map.webp" width="780" height="1688" alt="Интерактивная карта Провинции" loading="lazy" /></div>
+        <div>
+          <h3>Карта Провинции</h3>
+          <p>Интерактивная карта республики открывается внутри приложения.</p>
+          <ul>
+            <li>Масштаб, поиск и слои карты</li>
+            <li>Районы, дороги и ориентиры</li>
+            <li>Карту можно перезагрузить кнопкой обновления</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="journal">
+        <div class="phone"><img src="screens/journal.webp" width="780" height="1688" alt="Вход в журнал активности" loading="lazy" /></div>
+        <div>
+          <h3>Журнал активности</h3>
+          <p>Список сотрудников онлайн, АФК и оффлайн подтягивается с журнала статуса.</p>
+          <ul>
+            <li>Вход и разбор списков идут в фоне</li>
+            <li>Никнейм, пароль и код аутентификатора</li>
+            <li>Если связи нет, приложение показывает короткое уведомление</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="documents">
+        <div class="phone"><img src="screens/documents.webp" width="780" height="1688" alt="Настройки приложения" loading="lazy" /></div>
+        <div>
+          <h3>Настройки</h3>
+          <p>Версия приложения, список изменений, проверка обновлений и ключи сервисов.</p>
+          <ul>
+            <li>Проверка новой версии APK и обновление документов с форума</li>
+            <li>Свои ссылки на документы и ключ ИИ для подбора наказания</li>
+            <li>Зимний снегопад на фоне можно включить или выключить</li>
+          </ul>
+        </div>
+      </article>
+      </div>
+
+      <p class="foot">Все версии лежат на странице <a href="https://github.com/xolodilnik44/MZ-Help_public/releases">релизов GitHub</a>. Исходный код разработки остаётся в закрытом репозитории.</p>
     </section>
   </main>
+
+  <div class="dock">
+    <a class="download js-download" href="https://github.com/xolodilnik44/MZ-Help_public/releases/latest" aria-disabled="true">Скачать APK</a>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" id="lightbox-close" aria-label="Закрыть">×</button>
+    <img id="lightbox-img" alt="" />
+  </div>
+
   <script>
     const REPO = "xolodilnik44/MZ-Help_public";
     const statusEl = document.getElementById("status");
-    const downloadEl = document.getElementById("download");
     const notesEl = document.getElementById("notes");
+    const downloads = Array.from(document.querySelectorAll(".js-download"));
+
+    function setDownload(href, label, enabled) {
+      downloads.forEach((el) => {
+        el.href = href;
+        el.textContent = label;
+        if (enabled) el.removeAttribute("aria-disabled");
+        else el.setAttribute("aria-disabled", "true");
+      });
+    }
 
     function notesFrom(body) {
       return String(body || "")
@@ -223,9 +660,7 @@
         const dateEl = document.getElementById("date");
         if (size) { sizeEl.hidden = false; sizeEl.textContent = size; }
         if (date) { dateEl.hidden = false; dateEl.textContent = date; }
-        downloadEl.href = apk.browser_download_url;
-        downloadEl.removeAttribute("aria-disabled");
-        downloadEl.textContent = "Скачать APK " + (release.tag_name || "");
+        setDownload(apk.browser_download_url, "Скачать APK " + (release.tag_name || ""), true);
         showNotes(notesFrom(release.body));
         statusEl.textContent = "Файл: " + apk.name;
       } catch (error) {
@@ -236,9 +671,7 @@
           document.getElementById("version").textContent = "Версия 1.14";
           const sizeEl = document.getElementById("size");
           if (size) { sizeEl.hidden = false; sizeEl.textContent = formatSize(size); }
-          downloadEl.href = "MZ-Helper.apk";
-          downloadEl.removeAttribute("aria-disabled");
-          downloadEl.textContent = "Скачать APK 1.14";
+          setDownload("MZ-Helper.apk", "Скачать APK 1.14", true);
           showNotes([
             "Если нет связи с журналом активности, показывается короткое уведомление",
             "Во вкладке «ПСА» можно проверить ответы, уже отправленные в форме Google",
@@ -258,6 +691,30 @@
         }
       }
     }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    function openShot(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.hidden = false;
+      lightbox.classList.add("open");
+    }
+    function closeShot() {
+      lightbox.classList.remove("open");
+      lightbox.hidden = true;
+      lightboxImg.removeAttribute("src");
+    }
+    document.querySelectorAll(".phone img").forEach((img) => {
+      img.addEventListener("click", () => openShot(img));
+    });
+    document.getElementById("lightbox-close").addEventListener("click", closeShot);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeShot();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeShot();
+    });
 
     loadLatest();
   </script>
