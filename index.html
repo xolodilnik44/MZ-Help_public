@@ -229,13 +229,33 @@
         showNotes(notesFrom(release.body));
         statusEl.textContent = "Файл: " + apk.name;
       } catch (error) {
-        document.getElementById("version").textContent = "APK ещё не выложен";
-        statusEl.classList.add("error");
-        statusEl.textContent = "Когда появится новая версия, кнопка скачивания возьмёт её отсюда.";
-        notesEl.innerHTML = "";
-        const item = document.createElement("li");
-        item.textContent = "Список изменений появится вместе с первым публичным релизом.";
-        notesEl.appendChild(item);
+        try {
+          const file = await fetch("MZ-Helper.apk", { method: "HEAD" });
+          if (!file.ok) throw new Error("apk");
+          const size = Number(file.headers.get("content-length") || 0);
+          document.getElementById("version").textContent = "Версия 1.14";
+          const sizeEl = document.getElementById("size");
+          if (size) { sizeEl.hidden = false; sizeEl.textContent = formatSize(size); }
+          downloadEl.href = "MZ-Helper.apk";
+          downloadEl.removeAttribute("aria-disabled");
+          downloadEl.textContent = "Скачать APK 1.14";
+          showNotes([
+            "Если нет связи с журналом активности, показывается короткое уведомление",
+            "Во вкладке «ПСА» можно проверить ответы, уже отправленные в форме Google",
+            "Ответы ПСА видят владелец и редакторы формы, вход тот же, что для расписания МП",
+            "Во вкладке «ПСА» видны баллы, балл за вопрос можно выставить, и он сохраняется в форме"
+          ]);
+          statusEl.classList.remove("error");
+          statusEl.textContent = "Файл: MZ-Helper.apk. Если приложение уже установлено и Android не ставит обновление, сначала удалите старую версию.";
+        } catch (missing) {
+          document.getElementById("version").textContent = "APK ещё не выложен";
+          statusEl.classList.add("error");
+          statusEl.textContent = "Когда появится новая версия, кнопка скачивания возьмёт её отсюда.";
+          notesEl.innerHTML = "";
+          const item = document.createElement("li");
+          item.textContent = "Список изменений появится вместе с первым публичным релизом.";
+          notesEl.appendChild(item);
+        }
       }
     }
 
